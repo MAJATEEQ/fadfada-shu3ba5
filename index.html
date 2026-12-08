@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="theme-color" content="#6d55c8">
+  <title>فضفضة | مساحتك لك</title>
+  <link rel="manifest" href="manifest.webmanifest">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="app">
+    <section id="home" class="screen home-screen">
+      <header class="brand"><div class="brand-mark">ف</div><div><h1>فضفضة</h1><p>مساحتك لك.. بدون أحكام</p></div></header>
+      <div class="welcome">
+        <span class="eyebrow">خذ راحتك بالكلام</span>
+        <h2>مو لازم تشيل<br>كل شيء بقلبك.</h2>
+        <p>فضفض، سولف، أو رتّب أفكارك. هنا تلقى مساحة تسمعك بهدوء.</p>
+        <div class="soft-orb orb-one"></div><div class="soft-orb orb-two"></div>
+      </div>
+      <h3 class="choose-title">اختر الشخص اللي تبي تفضفض معه</h3>
+      <div class="people">
+        <button class="person-card" data-persona="majed">
+          <div class="avatar majed">م</div><div class="person-copy"><strong>فضفضة مع ماجد الحربي</strong><small>سوالف هادية وقلب يسمعك</small></div><span class="arrow">←</span>
+        </button>
+        <button class="person-card" data-persona="ateeq">
+          <div class="avatar atееq">ع</div><div class="person-copy"><strong>فضفضة مع عتيق العتيبي</strong><small>خذ راحتك، وخلّ الكلام يطلع</small></div><span class="arrow">←</span>
+        </button>
+      </div>
+      <p class="privacy-note">مساحتك الخاصة · تكلم براحتك</p>
+    </section>
+
+    <section id="chat" class="screen chat-screen hidden">
+      <header class="chat-header">
+        <button id="back" class="back" aria-label="رجوع">→</button>
+        <div id="chatAvatar" class="avatar small">م</div>
+        <div class="chat-heading"><strong id="chatName">ماجد الحربي</strong><small><i></i> موجود يسمعك</small></div>
+        <button id="clearChat" class="more" aria-label="مسح المحادثة">⋯</button>
+      </header>
+      <div id="messages" class="messages">
+        <div class="day-label">بداية فضفضتك</div>
+        <div class="bubble-row bot"><div class="bubble">يا هلا فيك، خذ راحتك.. وش بخاطرك اليوم؟</div></div>
+      </div>
+      <div id="typing" class="typing hidden"><span></span><span></span><span></span><small>يكتب لك...</small></div>
+      <form id="composer" class="composer">
+        <textarea id="messageInput" rows="1" placeholder="اكتب اللي بخاطرك..." maxlength="4000"></textarea>
+        <button id="sendBtn" type="submit" aria-label="إرسال">➤</button>
+      </form>
+      <p class="disclaimer">فضفضة مساحة للدعم والسوالف، وليست بديلاً عن المساعدة المتخصصة وقت الحاجة.</p>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
