@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#102d28"><link rel="manifest" href="/manifest.webmanifest">
+<title>فضفضة مع شعبة 5</title><link rel="stylesheet" href="/style.css">
+</head>
+<body>
+<div class="app">
+<header class="top"><div class="brand"><span class="mark">ف</span><div><b>فضفضة</b><small>مساحة لك.. بدون أحكام</small></div></div><span class="online">● مساحتك الخاصة</span></header>
+<main id="home" class="screen">
+<section class="hero"><span class="eyebrow">خذ راحتك بالكلام</span><h1>مو لازم تشيل<br>كل شيء بقلبك.</h1><p>فضفض، اسولف، أو حتى ارسل تسجيل صوتي. حنا هنا نسمعك.</p><div class="hero-art">☁️</div></section>
+<h2>اختر رفيق فضفضتك</h2><p class="muted">كل واحد له أسلوبه.. والاثنين يسمعون لك بكل المواضيع.</p>
+<div class="people">
+<button class="person" onclick="openChat('majed')"><span class="avatar a1">م</span><span><b>ماجد الحربي</b><small>عفوي وقريب منك</small></span><span class="arrow">←</span></button>
+<button class="person" onclick="openChat('atiq')"><span class="avatar a2">ع</span><span><b>عتيق العتيبي</b><small>هادي وراعي بال طويل</small></span><span class="arrow">←</span></button>
+</div>
+<section class="privacy"><span>🔒</span><div><b>مساحتك لك</b><small>محادثاتك محفوظة على هذا الجهاز في هذه النسخة التجريبية.</small></div></section>
+</main>
+<main id="chat" class="screen hidden">
+<div class="chathead"><button class="back" onclick="goHome()">→</button><span id="chatAvatar" class="avatar a1">م</span><div><b id="chatName">ماجد الحربي</b><small>يسمعك في كل المواضيع</small></div></div>
+<div id="messages" class="messages"><div class="bubble bot">هلا والله، خذ راحتك.. وش بخاطرك اليوم؟</div></div>
+<div id="status" class="status"></div>
+<div class="composer"><button id="record" class="record" title="تسجيل صوتي">🎙</button><input id="message" placeholder="اكتب اللي بخاطرك..." autocomplete="off"><button id="send" class="send">➤</button></div>
+</main>
+<footer>فضفضة مع شعبة 5 <span>•</span> خلك على راحتك</footer>
+</div>
+<script src="/app.js"></script>
+</body></html>
