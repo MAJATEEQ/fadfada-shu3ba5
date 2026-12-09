@@ -438,3 +438,12 @@ button, textarea { font: inherit; }
   width: 43px;
   height: 43px;
 }
+
+.chat-screen {
+  height: var(--app-height, 100dvh);
+  min-height: 0;
+}
+
+.messages {
+  min-height: 0;
+}
