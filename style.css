@@ -425,3 +425,16 @@ button, textarea { font: inherit; }
   padding: 0 10px 7px;
   background: #f0f2f5;
 }
+.avatar-photo {
+  width: 54px;
+  height: 54px;
+  object-fit: cover;
+  border-radius: 50%;
+  display: block;
+  flex-shrink: 0;
+}
+
+.avatar-photo.small {
+  width: 43px;
+  height: 43px;
+}
