@@ -4,106 +4,112 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#075e54">
-  <meta name="description" content="فضفضة، مساحة لك ولكلامك بدون أحكام">
-  <title>فضفضة | لكل شعور حكاية</title>
+  <meta name="theme-color" content="#101a2b">
+  <meta name="description" content="فضفضة، سوالف ومساحة لك">
+  <title>فضفضة</title>
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
 
-  <main class="app">
+<main class="app">
 
-    <!-- الصفحة الرئيسية -->
-    <section id="home" class="screen home-screen">
+  <section id="home" class="screen home-screen">
 
-      <header class="brand">
-        <div class="brand-mark">ف</div>
-        <div>
-          <h1>فضفضة</h1>
-          <p>مساحتك لك.. بدون أحكام</p>
-        </div>
-      </header>
+    <header class="brand">
+      <div class="brand-mark">ف</div>
+      <div>
+        <h1>فضفضة</h1>
+        <p>سوالف على كيفك</p>
+      </div>
+    </header>
 
-      <div class="welcome">
-        <span class="eyebrow">أهلًا بك في فضفضة</span>
-        <h2>لكل شعور حكاية،<br>ولكل حكاية مساحة.</h2>
-        <p>تكلّم براحتك، شارك أفكارك ومشاعرك.. هنا مساحتك بدون أحكام.</p>
-        <div class="soft-orb orb-one"></div>
-        <div class="soft-orb orb-two"></div>
+    <div class="welcome">
+      <span class="eyebrow">مساحتك الخاصة</span>
+      <h2>وش جوّك اليوم؟</h2>
+      <p>اختر الشخصية اللي تناسب مزاجك وابدأ السالفة</p>
+    </div>
+
+    <div class="section-heading">
+      <h2>اختر شخصيتك</h2>
+      <span>٤ شخصيات مختلفة</span>
+    </div>
+
+    <div class="people">
+
+      <button class="person-card" data-persona="social">
+        <div class="character-avatar social-avatar">😎</div>
+        <strong>الرجل الاجتماعي</strong>
+        <small>سوالف وضحك ووناسة</small>
+      </button>
+
+      <button class="person-card" data-persona="female">
+        <div class="character-avatar female-avatar">🌸</div>
+        <strong>الأنثى الاجتماعية</strong>
+        <small>لطيفة وعفوية وتحب السوالف</small>
+      </button>
+
+      <button class="person-card" data-persona="angry">
+        <div class="character-avatar angry-avatar">😠</div>
+        <strong>الرجل العصبي</strong>
+        <small>سريع الانفعال وما يجامل</small>
+      </button>
+
+      <button class="person-card" data-persona="cold">
+        <div class="character-avatar cold-avatar">🧊</div>
+        <strong>الرجل البارد</strong>
+        <small>بارد ومستفز وردوده حاضرة</small>
+      </button>
+
+    </div>
+
+    <p class="privacy-note">كل شخصية لها محادثتها الخاصة</p>
+
+  </section>
+
+  <section id="chat" class="screen chat-screen hidden">
+
+    <header class="chat-header">
+      <button id="back" class="back" type="button">‹</button>
+
+      <div id="chatAvatar" class="avatar small">😎</div>
+
+      <div class="chat-heading">
+        <strong id="chatName">الرجل الاجتماعي</strong>
+        <small><i></i> موجود للسوالف</small>
       </div>
 
-      <h3 class="choose-title">اختر الشخص اللي تبي تفضفض معه</h3>
+      <button id="clearChat" class="more" type="button" aria-label="مسح المحادثة">⋮</button>
+    </header>
 
-      <div class="people">
+    <div id="messages" class="messages">
+      <div class="day-label">بداية السالفة</div>
+    </div>
 
-        <button class="person-card" data-persona="majed">
-          <img class="avatar avatar-photo" src="majed-avatar.png" alt="ماجد الحربي">
-          <div class="person-copy">
-            <strong>ماجد الحربي</strong>
-            <small>مساحة هادئة تسمعك وتفهمك</small>
-          </div>
-          <span class="arrow">‹</span>
-        </button>
+    <div id="typing" class="typing hidden">
+      <span></span>
+      <span></span>
+      <span></span>
+      <small>يكتب الآن...</small>
+    </div>
 
-        <button class="person-card" data-persona="ateeq">
-          <img class="avatar ateeq avatar-photo" src="ateeq-avatar.png" alt="عتيق العتيبي">
-          <div class="person-copy">
-            <strong>عتيق العتيبي</strong>
-            <small>سوالف وفضفضة بروح عفوية</small>
-          </div>
-          <span class="arrow">‹</span>
-        </button>
+    <form id="composer" class="composer">
+      <textarea
+        id="messageInput"
+        rows="1"
+        placeholder="اكتب رسالتك..."
+        aria-label="رسالتك"
+      ></textarea>
 
-      </div>
+      <button id="sendBtn" type="submit" aria-label="إرسال">➤</button>
+    </form>
 
-      <p class="privacy-note">خذ راحتك.. كلامك له مساحة هنا</p>
+    <p class="disclaimer">خذ راحتك بالسوالف</p>
 
-    </section>
+  </section>
 
-    <!-- شاشة المحادثة -->
-    <section id="chat" class="screen chat-screen hidden">
+</main>
 
-      <header class="chat-header">
-        <button id="back" class="back" type="button">‹</button>
-
-        <img id="chatAvatar" class="avatar small avatar-photo" src="majed-avatar.png" alt="ماجد الحربي">
-
-        <div class="chat-heading">
-          <strong id="chatName">ماجد الحربي</strong>
-          <small><i></i> متاح للفضفضة</small>
-        </div>
-
-        <button id="clearChat" class="more" type="button" aria-label="مسح المحادثة">⋮</button>
-      </header>
-
-      <div id="messages" class="messages">
-        <div class="day-label">بداية فضفضتك</div>
-      </div>
-
-      <div id="typing" class="typing hidden">
-        <span></span>
-        <span></span>
-        <span></span>
-        <small>يكتب الآن...</small>
-      </div>
-
-      <form id="composer" class="composer">
-        <textarea
-          id="messageInput"
-          rows="1"
-          placeholder="اكتب رسالتك..."
-          aria-label="رسالتك"
-        ></textarea>
-
-        <button id="sendBtn" type="submit" aria-label="إرسال">➤</button>
-      </form>
-
-      <p class="disclaimer">فضفض براحتك.. نحن هنا لنستمع إليك</p>
-
-    </section>
-
-  </main>
-
-  <script src="app.js"></script>
+<script src="app.js"></script>
 </body>
 </html>
+
