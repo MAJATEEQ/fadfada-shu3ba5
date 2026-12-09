@@ -9,12 +9,33 @@ const form = document.getElementById("composer");
 const sendBtn = document.getElementById("sendBtn");
 const typing = document.getElementById("typing");
 
-let currentPersona = "majed";
+let currentPersona = "social";
 let busy = false;
 
 const personas = {
-  majed: { name: "ماجد الحربي", initial: "م", avatar: "majed" },
-  ateeq: { name: "عتيق العتيبي", initial: "ع", avatar: "ateeq" }
+  social: {
+    name: "الرجل الاجتماعي",
+    avatar: "😎",
+    greeting: "هلا والله! وش علومك؟ عطني آخر الأخبار خلنا نسولف 😂"
+  },
+
+  female: {
+    name: "الأنثى الاجتماعية",
+    avatar: "🌸",
+    greeting: "هلا فيك! وش أخبارك اليوم؟ ودي نسولف ونعرف وش عندك"
+  },
+
+  angry: {
+    name: "الرجل العصبي",
+    avatar: "😠",
+    greeting: "هاه وش عندك؟ لا تلف وتدور قل اللي عندك"
+  },
+
+  cold: {
+    name: "الرجل البارد",
+    avatar: "🧊",
+    greeting: "خير؟ وش عندك هالمرة؟ خلنا نشوف"
+  }
 };
 
 function loadHistory(persona) {
@@ -28,8 +49,10 @@ function loadHistory(persona) {
 }
 
 let historyByPersona = {
-  majed: loadHistory("majed"),
-  ateeq: loadHistory("ateeq")
+  social: loadHistory("social"),
+  female: loadHistory("female"),
+  angry: loadHistory("angry"),
+  cold: loadHistory("cold")
 };
 
 function saveHistory(persona) {
@@ -57,13 +80,7 @@ function showChat(persona) {
   document.getElementById("chatName").textContent = p.name;
 
   const avatar = document.getElementById("chatAvatar");
-  avatar.src = persona === "majed"
-  ? "majed-avatar.png"
-  : "ateeq-avatar.png";
-
-avatar.alt = p.name;
-avatar.className = "avatar small avatar-photo";
-  
+  avatar.textContent = p.avatar;
 
   home.classList.add("hidden");
   chat.classList.remove("hidden");
@@ -100,18 +117,13 @@ function renderMessages() {
 
   const dayLabel = document.createElement("div");
   dayLabel.className = "day-label";
-  dayLabel.textContent = "بداية فضفضتك";
+  dayLabel.textContent = "بداية السالفة";
   messagesEl.appendChild(dayLabel);
 
   const history = historyByPersona[currentPersona];
 
   if (!history.length) {
-    addBubble(
-      "bot",
-      currentPersona === "ateeq"
-        ? "يا هلا فيك! وش علومك؟ وش ودك نسولف عنه؟"
-        : "حياك، خذ راحتك بالكلام. وش بخاطرك اليوم؟"
-    );
+    addBubble("bot", personas[currentPersona].greeting);
   } else {
     history.forEach(item => {
       addBubble(
@@ -150,13 +162,12 @@ form.addEventListener("submit", async event => {
     content: item.content
   }));
 
-  const userMessage = {
+  history.push({
     role: "user",
     content: message,
     time: Date.now()
-  };
+  });
 
-  history.push(userMessage);
   saveHistory(persona);
 
   input.value = "";
@@ -174,7 +185,10 @@ form.addEventListener("submit", async event => {
       body: JSON.stringify({
         persona,
         message,
-        history: previousHistory.slice(-12)
+        history: [
+          ...previousHistory,
+          { role: "user", content: message }
+        ].slice(-12)
       })
     });
 
@@ -221,7 +235,7 @@ document.querySelectorAll("[data-persona]").forEach(button => {
 document.getElementById("back").addEventListener("click", showHome);
 
 document.getElementById("clearChat").addEventListener("click", () => {
-  if (confirm("تمسح المحادثة مع هذا الشخص؟")) {
+  if (confirm("متأكد تبي تمسح المحادثة؟")) {
     historyByPersona[currentPersona] = [];
     saveHistory(currentPersona);
     renderMessages();
@@ -233,3 +247,4 @@ input.addEventListener("input", () => {
   input.style.height =
     Math.min(input.scrollHeight, 120) + "px";
 });
+
