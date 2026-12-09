@@ -57,8 +57,13 @@ function showChat(persona) {
   document.getElementById("chatName").textContent = p.name;
 
   const avatar = document.getElementById("chatAvatar");
-  avatar.textContent = p.initial;
-  avatar.className = `avatar small ${p.avatar}`;
+  avatar.src = persona === "majed"
+  ? "majed-avatar.png"
+  : "ateeq-avatar.png";
+
+avatar.alt = p.name;
+avatar.className = "avatar small avatar-photo";
+  
 
   home.classList.add("hidden");
   chat.classList.remove("hidden");
