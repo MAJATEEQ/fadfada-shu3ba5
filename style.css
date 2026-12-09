@@ -323,8 +323,10 @@ button, textarea {
 }
 
 .bot .bubble {
-  background: white;
+  background: #ffffff !important;
+  color: #172033;
   border-top-right-radius: 2px;
+}
 }
 
 .user .bubble {
