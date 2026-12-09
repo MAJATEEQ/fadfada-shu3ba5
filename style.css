@@ -330,8 +330,10 @@ button, textarea {
 }
 
 .user .bubble {
-  background: #dcf8c6;
+  background: #dcf8c6 !important;
+  color: #172033;
   border-top-left-radius: 2px;
+}
 }
 
 .time {
