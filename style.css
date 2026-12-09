@@ -25,7 +25,7 @@ button, textarea {
 
 .app {
   width: 100%;
-  max-width: 520px;
+  max-width: none;
   height: 100dvh;
   min-height: 0;
   margin: auto;
