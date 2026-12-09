@@ -274,15 +274,16 @@ button, textarea {
 .messages {
   flex: 1;
   min-height: 0;
-  padding: 17px 12px 12px;
+  padding: 17px 8px 12px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
-  gap: 9px;
+  gap: 12px;
   background-color: #efeae2;
   background-image: radial-gradient(#d8d0c5 .7px, transparent .7px);
   background-size: 17px 17px;
   overscroll-behavior: contain;
+}
 }
 
 .day-label {
