@@ -5,15 +5,19 @@
   --green: #075e54;
   --ink: #172033;
   --muted: #8290a3;
-  --bg: #f2f4f8;
 }
 
 * {
   box-sizing: border-box;
 }
 
-body {
+html, body {
+  width: 100%;
+  height: 100%;
   margin: 0;
+}
+
+body {
   background: #e4e8ef;
   font-family: Tajawal, sans-serif;
   color: var(--ink);
@@ -29,12 +33,13 @@ button, textarea {
   height: 100dvh;
   min-height: 0;
   margin: auto;
-  background: white;
+  background: #ffffff;
   position: relative;
   overflow: hidden;
 }
 
 .screen {
+  width: 100%;
   height: 100%;
   min-height: 0;
 }
@@ -129,7 +134,7 @@ button, textarea {
   color: var(--muted);
 }
 
-/* مربعات الشخصيات */
+/* الشخصيات */
 
 .people {
   display: grid;
@@ -141,7 +146,7 @@ button, textarea {
   min-width: 0;
   border: 1px solid #e9edf3;
   border-radius: 20px;
-  background: white;
+  background: #ffffff;
   padding: 17px 10px 19px;
   display: flex;
   flex-direction: column;
@@ -151,12 +156,10 @@ button, textarea {
   color: var(--ink);
   cursor: pointer;
   box-shadow: 0 4px 13px #17203308;
-  transition: transform .15s ease, box-shadow .15s ease;
 }
 
 .person-card:active {
   transform: scale(.97);
-  box-shadow: none;
 }
 
 .character-avatar {
@@ -208,7 +211,8 @@ button, textarea {
 .chat-screen {
   display: flex;
   flex-direction: column;
-  height: var(--app-height, 100dvh);
+  width: 100%;
+  height: 100dvh;
   min-height: 0;
   background: #efeae2;
 }
@@ -269,12 +273,13 @@ button, textarea {
   margin-left: 4px;
 }
 
-/* الرسائل */
+/* مساحة الرسائل */
 
 .messages {
   flex: 1;
   min-height: 0;
-  padding: 17px 8px 12px;
+  width: 100%;
+  padding: 17px 10px 12px;
   overflow-y: auto;
   display: flex;
   flex-direction: column;
@@ -284,13 +289,12 @@ button, textarea {
   background-size: 17px 17px;
   overscroll-behavior: contain;
 }
-}
 
 .day-label {
   text-align: center;
   font-size: 11px;
   color: #54656f;
-  background: white;
+  background: #ffffff;
   border-radius: 8px;
   padding: 6px 13px;
   margin: 2px auto 10px;
@@ -311,6 +315,8 @@ button, textarea {
 }
 
 .bubble {
+  display: block;
+  width: fit-content;
   max-width: 92%;
   padding: 10px 14px 7px;
   border-radius: 12px;
@@ -318,22 +324,28 @@ button, textarea {
   line-height: 1.7;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
-  box-shadow: 0 1px 1px #00000014;
-}
+  box-shadow: 0 1px 2px #00000018;
+  opacity: 1 !important;
 }
 
-.bot .bubble {
+/* رد الشخصية أبيض */
+
+.bubble-row.bot .bubble {
   background: #ffffff !important;
-  color: #172033;
+  background-color: #ffffff !important;
+  color: #172033 !important;
+  border: 1px solid #e5e7eb;
   border-top-right-radius: 2px;
 }
-}
 
-.user .bubble {
+/* رد المستخدم أخضر */
+
+.bubble-row.user .bubble {
   background: #dcf8c6 !important;
-  color: #172033;
+  background-color: #dcf8c6 !important;
+  color: #172033 !important;
+  border: 1px solid #c8e6b8;
   border-top-left-radius: 2px;
-}
 }
 
 .time {
@@ -344,7 +356,7 @@ button, textarea {
   margin-top: 3px;
 }
 
-/* الكتابة */
+/* مؤشر الكتابة */
 
 .typing {
   display: flex;
@@ -380,13 +392,13 @@ button, textarea {
   }
 }
 
-/* مربع الرسالة */
+/* كتابة الرسالة */
 
 .composer {
   display: flex;
   align-items: flex-end;
   gap: 8px;
-  padding: 9px 9px;
+  padding: 9px;
   background: #f0f2f5;
   flex-shrink: 0;
 }
@@ -400,7 +412,7 @@ button, textarea {
   border-radius: 23px;
   padding: 12px 16px;
   outline: none;
-  background: white;
+  background: #ffffff;
   color: #111b21;
   line-height: 1.5;
   font-size: 15px;
@@ -438,3 +450,4 @@ button, textarea {
     box-shadow: 0 0 35px #17203315;
   }
 }
+
